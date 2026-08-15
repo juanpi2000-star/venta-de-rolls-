@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ventas de Rolls</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #eee;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 5px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .tarjeta {
+      background: #1e1e1e;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+
+    .precio {
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    input {
+      background: #292929;
+      color: white;
+      outline: none;
+    }
+
+    button {
+      background: #2e7d32;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .rapidos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rapidos button {
+      margin: 0;
+    }
+
+    .fiado {
+      background: #c62828;
+    }
+
+    .azul {
+      background: #1565c0;
+    }
+
+    .morado {
+      background: #6a1b9a;
+    }
+
+    .gris {
+      background: #424242;
+    }
+
+    .resumen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dato {
+      background: #292929;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .dato span {
+      display: block;
+      color: #aaa;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .dato strong {
+      font-size: 21px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #383838;
+      padding: 8px 5px;
+      text-align: center;
+    }
+
+    th {
+      background: #2e7d32;
+    }
+
+    .eliminar {
+      background: #b71c1c;
+      padding: 8px;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .pagar {
+      background: #1565c0;
+      padding: 8px;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .vacio {
+      text-align: center;
+      color: #999;
+      padding: 15px;
+    }
+
+    .botones-finales {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+
+      .resumen {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 6px 3px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🍫 Ventas de Rolls</h1>
+
+  <div class="subtitulo">
+    Registro exclusivo de Rolls
+  </div>
+
+
+  <!-- VENTA NORMAL -->
+
+  <div class="tarjeta">
+
+    <div class="precio">
+      $1.500 cada Roll
+    </div>
+
+    <div class="rapidos">
+
+      <button onclick="ventaRapida(1, false)">
+        +1
+      </button>
+
+      <button onclick="ventaRapida(2, false)">
+        +2
+      </button>
+
+      <button onclick="ventaRapida(5, false)">
+        +5
+      </button>
+
+    </div>
+
+
+    <input
+      type="number"
+      id="cantidad"
+      min="1"
+      placeholder="Cantidad personalizada"
+    >
+
+
+    <button onclick="agregarVenta(false)">
+      ➕ Agregar venta
+    </button>
+
+  </div>
+
+
+  <!-- VENTA FIADA -->
+
+  <div class="tarjeta">
+
+    <h3>📒 Venta fiada</h3>
+
+    <input
+      type="text"
+      id="cliente"
+      placeholder="Nombre del cliente"
+    >
+
+
+    <div class="rapidos">
+
+      <button
+        class="fiado"
+        onclick="ventaRapida(1, true)"
+      >
+        +1 Fiado
+      </button>
+
+      <button
+        class="fiado"
+        onclick="ventaRapida(2, true)"
+      >
+        +2 Fiado
+      </button>
+
+      <button
+        class="fiado"
+        onclick="ventaRapida(5, true)"
+      >
+        +5 Fiado
+      </button>
+
+    </div>
+
+
+    <button
+      class="fiado"
+      onclick="agregarVenta(true)"
+    >
+      📒 Agregar fiado
+    </button>
+
+  </div>
+
+
+  <!-- RESUMEN -->
+
+  <div class="tarjeta">
+
+    <h3>📊 Resumen</h3>
+
+    <div class="resumen">
+
+      <div class="dato">
+
+        <span>
+          Rolls vendidos
+        </span>
+
+        <strong id="unidades">
+          0
+        </strong>
+
+      </div>
+
+
+      <div class="dato">
+
+        <span>
+          Dinero cobrado
+        </span>
+
+        <strong id="dinero">
+          $0
+        </strong>
+
+      </div>
+
+
+      <div class="dato">
+
+        <span>
+          Rolls fiados
+        </span>
+
+        <strong id="unidadesFiadas">
+          0
+        </strong>
+
+      </div>
+
+
+      <div class="dato">
+
+        <span>
+          Total fiado
+        </span>
+
+        <strong id="fiado">
+          $0
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- VENTAS -->
+
+  <div class="tarjeta">
+
+    <h3>🧾 Ventas realizadas</h3>
+
+    <div style="overflow-x:auto;">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Cant.</th>
+            <th>Tipo</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Acción</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody id="tablaVentas"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- DEUDORES -->
+
+  <div class="tarjeta">
+
+    <h3>👥 Deudores</h3>
+
+    <div style="overflow-x:auto;">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Nombre</th>
+            <th>Debe</th>
+            <th>Acción</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody id="tablaDeudores"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- BOTONES -->
+
+  <div class="tarjeta">
+
+    <div class="botones-finales">
+
+      <button
+        class="azul"
+        onclick="descargarCSV()"
+      >
+        📥 Descargar ventas
+      </button>
+
+
+      <button
+        class="morado"
+        onclick="reiniciar()"
+      >
+        🗑️ Reiniciar
+      </button>
+
+    </div>
+
+
+    <button
+      class="gris"
+      onclick="deshacer()"
+    >
+      ↩️ Deshacer reinicio
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  /* ==========================
+     CONFIGURACIÓN
+  ========================== */
+
+  const PRECIO = 1500;
+
+
+  /* ==========================
+     DATOS
+  ========================== */
+
+  let ventas =
+    JSON.parse(
+      localStorage.getItem("ventasRolls")
+    ) || [];
+
+
+  let respaldo =
+    JSON.parse(
+      localStorage.getItem("respaldoRolls")
+    ) || null;
+
+
+
+  /* ==========================
+     GUARDAR
+  ========================== */
+
+  function guardar() {
+
+    localStorage.setItem(
+      "ventasRolls",
+      JSON.stringify(ventas)
+    );
+
+  }
+
+
+
+  /* ==========================
+     VENTA RÁPIDA
+  ========================== */
+
+  function ventaRapida(cantidad, fiado) {
+
+    const cliente =
+      document
+        .getElementById("cliente")
+        .value
+        .trim();
+
+
+    if (fiado && !cliente) {
+
+      alert(
+        "Escribe el nombre del cliente para registrar el fiado."
+      );
+
+      return;
+    }
+
+
+    ventas.push({
+
+      cantidad: cantidad,
+
+      fiado: fiado,
+
+      cliente: fiado
+        ? cliente
+        : "",
+
+      precio: PRECIO,
+
+      fecha:
+        new Date()
+          .toLocaleString("es-CL")
+
+    });
+
+
+    guardar();
+
+    mostrar();
+
+
+    if (fiado) {
+
+      document
+        .getElementById("cliente")
+        .value = "";
+
+    }
+
+  }
+
+
+
+  /* ==========================
+     AGREGAR VENTA
+  ========================== */
+
+  function agregarVenta(fiado) {
+
+    const input =
+      document.getElementById("cantidad");
+
+
+    const cantidad =
+      parseInt(input.value);
+
+
+    const cliente =
+      document
+        .getElementById("cliente")
+        .value
+        .trim();
+
+
+    if (
+      isNaN(cantidad) ||
+      cantidad <= 0
+    ) {
+
+      alert(
+        "Ingresa una cantidad válida."
+      );
+
+      return;
+    }
+
+
+    if (fiado && !cliente) {
+
+      alert(
+        "Escribe el nombre del cliente para registrar el fiado."
+      );
+
+      return;
+    }
+
+
+    ventas.push({
+
+      cantidad: cantidad,
+
+      fiado: fiado,
+
+      cliente: fiado
+        ? cliente
+        : "",
+
+      precio: PRECIO,
+
+      fecha:
+        new Date()
+          .toLocaleString("es-CL")
+
+    });
+
+
+    guardar();
+
+    mostrar();
+
+
+    input.value = "";
+
+
+    if (fiado) {
+
+      document
+        .getElementById("cliente")
+        .value = "";
+
+    }
+
+  }
+
+
+
+  /* ==========================
+     ELIMINAR VENTA
+  ========================== */
+
+  function eliminar(index) {
+
+    if (
+      !confirm(
+        "¿Eliminar esta venta?"
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    ventas.splice(index, 1);
+
+    guardar();
+
+    mostrar();
+
+  }
+
+
+
+  /* ==========================
+     PAGAR DEUDA
+  ========================== */
+
+  function pagar(nombre) {
+
+    ventas =
+      ventas.map(v => {
+
+        if (
+          v.fiado &&
+          v.cliente === nombre
+        ) {
+
+          return {
+            ...v,
+            fiado: false
+          };
+
+        }
+
+        return v;
+
+      });
+
+
+    guardar();
+
+    mostrar();
+
+  }
+
+
+
+  /* ==========================
+     MOSTRAR
+  ========================== */
+
+  function mostrar() {
+
+    const tabla =
+      document.getElementById(
+        "tablaVentas"
+      );
+
+
+    const tablaDeudores =
+      document.getElementById(
+        "tablaDeudores"
+      );
+
+
+    tabla.innerHTML = "";
+
+    tablaDeudores.innerHTML = "";
+
+
+    let unidades = 0;
+
+    let dinero = 0;
+
+    let unidadesFiadas = 0;
+
+    let dineroFiado = 0;
+
+
+    const deudas = {};
+
+
+    ventas.forEach(
+      (v, index) => {
+
+        const total =
+          v.cantidad * PRECIO;
+
+
+        if (v.fiado) {
+
+          unidadesFiadas +=
+            v.cantidad;
+
+
+          dineroFiado +=
+            total;
+
+
+          if (v.cliente) {
+
+            deudas[v.cliente] =
+              (
+                deudas[v.cliente] ||
+                0
+              ) + total;
+
+          }
+
+        } else {
+
+          unidades +=
+            v.cantidad;
+
+
+          dinero +=
+            total;
+
+        }
+
+
+        tabla.innerHTML += `
+
+          <tr>
+
+            <td>
+              ${v.cantidad}
+            </td>
+
+            <td>
+              ${v.fiado
+                ? "Fiado"
+                : "Pagado"}
+            </td>
+
+            <td>
+              ${v.cliente || "-"}
+            </td>
+
+            <td>
+              $${formatear(total)}
+            </td>
+
+            <td>
+
+              <button
+                class="eliminar"
+                onclick="eliminar(${index})"
+              >
+                ❌
+              </button>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+    );
+
+
+    if (ventas.length === 0) {
+
+      tabla.innerHTML = `
+
+        <tr>
+
+          <td
+            colspan="5"
+            class="vacio"
+          >
+            Todavía no hay ventas.
+          </td>
+
+        </tr>
+
+      `;
+
+    }
+
+
+    Object.keys(deudas)
+      .forEach(nombre => {
+
+        tablaDeudores.innerHTML += `
+
+          <tr>
+
+            <td>
+              ${escapeHTML(nombre)}
+            </td>
+
+            <td>
+              $${formatear(
+                deudas[nombre]
+              )}
+            </td>
+
+            <td>
+
+              <button
+                class="pagar"
+                onclick="pagar('${escapeJS(nombre)}')"
+              >
+                Pagó
+              </button>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      });
+
+
+    if (
+      Object.keys(deudas).length === 0
+    ) {
+
+      tablaDeudores.innerHTML = `
+
+        <tr>
+
+          <td
+            colspan="3"
+            class="vacio"
+          >
+            No hay deudas pendientes.
+          </td>
+
+        </tr>
+
+      `;
+
+    }
+
+
+    document.getElementById(
+      "unidades"
+    ).textContent = unidades;
+
+
+    document.getElementById(
+      "dinero"
+    ).textContent =
+      "$" + formatear(dinero);
+
+
+    document.getElementById(
+      "unidadesFiadas"
+    ).textContent =
+      unidadesFiadas;
+
+
+    document.getElementById(
+      "fiado"
+    ).textContent =
+      "$" + formatear(
+        dineroFiado
+      );
+
+  }
+
+
+
+  /* ==========================
+     REINICIAR
+  ========================== */
+
+  function reiniciar() {
+
+    if (ventas.length === 0) {
+
+      alert(
+        "No hay ventas para reiniciar."
+      );
+
+      return;
+
+    }
+
+
+    if (
+      !confirm(
+        "¿Seguro que quieres borrar todas las ventas?"
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    respaldo = [
+      ...ventas
+    ];
+
+
+    localStorage.setItem(
+      "respaldoRolls",
+      JSON.stringify(respaldo)
+    );
+
+
+    ventas = [];
+
+
+    guardar();
+
+    mostrar();
+
+
+    alert(
+      "Ventas reiniciadas. Puedes usar 'Deshacer reinicio'."
+    );
+
+  }
+
+
+
+  /* ==========================
+     DESHACER
+  ========================== */
+
+  function deshacer() {
+
+    if (
+      !respaldo ||
+      respaldo.length === 0
+    ) {
+
+      alert(
+        "No hay un borrado para recuperar."
+      );
+
+      return;
+
+    }
+
+
+    ventas = [
+      ...respaldo
+    ];
+
+
+    guardar();
+
+    mostrar();
+
+
+    alert(
+      "Ventas recuperadas."
+    );
+
+  }
+
+
+
+  /* ==========================
+     DESCARGAR
+  ========================== */
+
+  function descargarCSV() {
+
+    if (ventas.length === 0) {
+
+      alert(
+        "No hay ventas para descargar."
+      );
+
+      return;
+
+    }
+
+
+    let csv =
+      "Producto,Cantidad,Tipo,Cliente,Precio,Total,Fecha\n";
+
+
+    ventas.forEach(v => {
+
+      csv += [
+
+        "Rolls",
+
+        v.cantidad,
+
+        v.fiado
+          ? "Fiado"
+          : "Pagado",
+
+        `"${(
+          v.cliente || ""
+        ).replace(
+          /"/g,
+          '""'
+        )}"`,
+
+        PRECIO,
+
+        v.cantidad * PRECIO,
+
+        `"${v.fecha || ""}"`
+
+      ].join(",") + "\n";
+
+    });
+
+
+    const blob =
+      new Blob(
+        ["\ufeff" + csv],
+        {
+          type:
+            "text/csv;charset=utf-8;"
+        }
+      );
+
+
+    const url =
+      URL.createObjectURL(
+        blob
+      );
+
+
+    const enlace =
+      document.createElement(
+        "a"
+      );
+
+
+    enlace.href = url;
+
+    enlace.download =
+      "ventas_rolls.csv";
+
+
+    enlace.click();
+
+
+    URL.revokeObjectURL(url);
+
+  }
+
+
+
+  /* ==========================
+     FORMATO DE DINERO
+  ========================== */
+
+  function formatear(numero) {
+
+    return numero.toLocaleString(
+      "es-CL"
+    );
+
+  }
+
+
+
+  /* ==========================
+     SEGURIDAD DE TEXTO
+  ========================== */
+
+  function escapeHTML(texto) {
+
+    return texto
+
+      .replace(
+        /&/g,
+        "&amp;"
+      )
+
+      .replace(
+        /</g,
+        "&lt;"
+      )
+
+      .replace(
+        />/g,
+        "&gt;"
+      )
+
+      .replace(
+        /"/g,
+        "&quot;"
+      )
+
+      .replace(
+        /'/g,
+        "&#039;"
+      );
+
+  }
+
+
+
+  function escapeJS(texto) {
+
+    return texto
+
+      .replace(
+        /\\/g,
+        "\\\\"
+      )
+
+      .replace(
+        /'/g,
+        "\\'"
+      );
+
+  }
+
+
+
+  /* ==========================
+     INICIAR
+  ========================== */
+
+  mostrar();
+
+</script>
+
+</body>
+</html>
